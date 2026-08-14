@@ -1,0 +1,252 @@
+/* ═══════════════════════════════════════════════════════════════
+   MALNAD TECHNICAL CLUB — Link-in-Bio
+   style.css  |  Black Clean Theme (Linktree-match)
+   ═══════════════════════════════════════════════════════════════
+
+   ┌─────────────────────────────────────────────────────────────┐
+   │  CUSTOMIZATION ZONE                                         │
+   └─────────────────────────────────────────────────────────────┘ */
+:root {
+  --font-primary : "Outfit", sans-serif;
+  --page-bg      : #161616;   /* slightly lighter grey — the background */
+  --page-width   : 560px;
+
+  --text-primary : #ffffff;
+  --text-sub     : rgb(255, 255, 255);
+  --text-muted   : rgba(255,255,255,0.35);
+
+  --btn-bg         : #0a0a0a;   /* near-black buttons — darker than bg */
+  --btn-bg-hover   : #111111;
+  --btn-border     : rgba(255,255,255,0.08);
+  --btn-border-hover: rgba(255,255,255,0.18);
+  --btn-radius     : 12px;
+  --btn-height     : 62px;
+
+  --ease : cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  /* subtle white glow on all text */
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; }
+
+/* ═══════════════════════════════════════════════════════
+   BACKGROUND — dark grid (pure CSS)
+═══════════════════════════════════════════════════════ */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #161616;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.038) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PAGE WRAPPER
+═══════════════════════════════════════════════════════ */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 48px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ENTRANCE ANIMATIONS
+═══════════════════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.profile { animation: fadeUp 0.55s var(--ease) 0.06s both; }
+.links   { animation: fadeUp 0.55s var(--ease) 0.18s both; }
+.footer  { animation: fadeUp 0.55s var(--ease) 0.30s both; }
+
+/* ═══════════════════════════════════════════════════════
+   PROFILE
+═══════════════════════════════════════════════════════ */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding-bottom: 6px;
+}
+
+.profile-image-wrap {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-image {
+  width: auto;
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: contain;
+  /* no circular crop — show the natural logo shape */
+  border-radius: 0;
+  border: none;
+}
+
+.profile-name {
+  font-size: clamp(1.35rem, 5.5vw, 1.7rem);
+  font-weight: 800;
+  text-align: center;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.profile-tagline {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LINKS SECTION
+═══════════════════════════════════════════════════════ */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* ── LINK BUTTON ─────────────────────────────────────── */
+.link-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--btn-height);
+  padding: 0 20px;
+  border-radius: var(--btn-radius);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-primary);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background  0.18s ease,
+    border-color 0.18s ease,
+    transform   0.18s var(--ease);
+}
+
+.link-btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+  transform: translateY(-2px);
+}
+
+.link-btn:active {
+  transform: scale(0.975);
+}
+
+/* ── icon slot — pinned left ── */
+.btn-icon {
+  flex-shrink: 0;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.80);
+}
+
+/* key + arrow icon pair */
+.btn-icon-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.80);
+}
+.btn-key-arrow {
+  font-size: 0.72rem !important;
+  opacity: 0.70;
+}
+
+/* image thumbnail icon */
+.btn-icon-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  opacity: 0.90;
+}
+
+/* ── label — centred in remaining space ── */
+.btn-label {
+  flex: 1;
+  text-align: center;
+  /* shift left by icon width so text is truly centred in full row */
+  margin-right: 36px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+.footer {
+  text-align: center;
+  padding-top: 8px;
+}
+
+.footer p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (min-width: 600px) {
+  .page-wrapper { padding: 56px 24px 64px; }
+  .link-btn     { font-size: 1.02rem; }
+}
+
+@media (min-width: 1024px) {
+  .page-wrapper { padding: 64px 32px 72px; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   REDUCED MOTION
+═══════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
