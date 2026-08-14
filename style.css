@@ -1,4 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════
+   EMBEDDED FONTS
+═══════════════════════════════════════════════════════════════ */
+@font-face {
+  font-family: "Algerian";
+  src: url("assets/fonts/Algerian.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* show fallback immediately, swap when loaded */
+}
+
+/* ═══════════════════════════════════════════════════════════════
    MALNAD TECHNICAL CLUB — Link-in-Bio
    style.css  |  Black Clean Theme (Linktree-match)
    ═══════════════════════════════════════════════════════════════
@@ -117,6 +128,7 @@ img { display: block; }
 }
 
 .profile-name {
+  font-family: "Algerian", serif;
   font-size: clamp(1.35rem, 5.5vw, 1.7rem);
   font-weight: 800;
   text-align: center;
